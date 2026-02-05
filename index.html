@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Juego 💗</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f7c6d9;
+      font-family: 'Arial', sans-serif;
+    }
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    .si {
+      background: #ff77aa;
+      color: white;
+    }
+    .no {
+      background: #ccc;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hola pvto ¿me amás? 💕</h1>
+    <button class="si" onclick="abrirSi()">Sí</button>
+    <button class="no" id="no">No</button>
+  </div>  <script>
+    const btnNo = document.getElementById('no');
+    btnNo.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      btnNo.style.left = x + 'px';
+      btnNo.style.top = y + 'px';
+    });
+
+    function abrirSi() {
+      const w = window.open('', '_blank');
+      w.document.write(`
+        <html>
+        <head>
+          <title>💖</title>
+          <style>
+            body {
+              background: #f7c6d9;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+              font-family: Arial;
+              text-align: center;
+            }
+            button {
+              margin-top: 20px;
+              padding: 12px 25px;
+              border: none;
+              border-radius: 25px;
+              background: #ff77aa;
+              color: white;
+              font-size: 16px;
+              cursor: pointer;
+            }
+          </style></head>
+    <body>
+      <h1>Sí, ya sabía 😏</h1>
+      <button onclick="continuar()">Continuar</button>
+
+      <script>
+        function continuar() {
+          document.body.innerHTML = `
+            <h1>Yo también te amo ❤️</h1>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAYACAIAAABn4K39AAEwKWNhQlgAATApanVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAANvRqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjRkNzAwM2YwLTU4MzItNGY5ZS1iZGE2LTFlMDYyZTc5YzU4YwAAAAHBanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAA5Wp1bWIAAAApanVtZGNib3IAEQAQgAAAqgA4m3EDYzJwYS5hY3Rpb25zLnYyAAAAALRjYm9yoWdhY3Rpb25zgqNmYWN0aW9ubGMycGEuY3JlYXRlZG1zb2Z0d2FyZUFnZW50v2RuYW1lZkdQVC00b/9xZGlnaXRhbFNvdXJjZVR5cGV4Rmh0dHA6Ly9jdi5pcHRjLm9yZy9uZXdzY29kZXMvZGln" style="max-width:80%; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.3);" />
+          `;
+        }
+      </script>
+    </body>
+    </html>
+  `);
+}
+
+  </script>
+</body>
+</html>
